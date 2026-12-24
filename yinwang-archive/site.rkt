@@ -305,7 +305,7 @@ SCRIPT
    "          <p class=\"footer-links\">\n"
    "            <a href=\"/feed.xml\">RSS</a>\n"
    "            <span class=\"sep\">&middot;</span>\n"
-   "            <a href=\"https://github.com/turlamai/yinwang-archive/blob/master/docs/READING.zh-CN.md\">存档说明与版权更正</a>\n"
+   "            <a href=\"https://github.com/turlamai-labs/yinwang-archive/blob/master/docs/READING.zh-CN.md\">存档说明与版权更正</a>\n"
    "          </p>\n"
    "        </div>\n"
    "      </footer>\n"
@@ -447,7 +447,7 @@ SCRIPT
   (define content
     (string-append "<div class=\"home\">\n"
                    (if (zero? page-number)
-                       "<p class=\"post-card-date\">历史存档 · 2026-11-26 起停止自动采集；版权归原作者，原文修订请以来源为准。 <a href=\"https://github.com/turlamai/yinwang-archive/blob/master/docs/READING.zh-CN.md\">阅读与更正</a> · <a lang=\"en\" href=\"https://github.com/turlamai/yinwang-archive/blob/master/docs/READING.md\">About this archive</a></p>\n"
+                       "<p class=\"post-card-date\">历史存档 · 2026-11-26 起停止自动采集；版权归原作者，原文修订请以来源为准。 <a href=\"https://github.com/turlamai-labs/yinwang-archive/blob/master/docs/READING.zh-CN.md\">阅读与更正</a> · <a lang=\"en\" href=\"https://github.com/turlamai-labs/yinwang-archive/blob/master/docs/READING.md\">About this archive</a></p>\n"
                        "")
                    (string-append* cards)
                    pagination
