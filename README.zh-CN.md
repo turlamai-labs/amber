@@ -1,6 +1,6 @@
-# InkVault
+# Amber
 
-王垠博客（[yinwang.org](https://yinwang.org)）历史存档。站长于 2026-11-26 决定停止自动采集，仅保留既有资料。本项目不是实时镜像或作者官方网站。
+归档值得长期保存的经典博客与文章。第一个合集是王垠博客（[yinwang.org](https://yinwang.org)）的历史存档，2026-11-26 起停止自动采集，仅保留既有资料；后续合集（例如 Paul Graham 的文章）逐个加入，每个合集写明来源、版权或合理使用依据以及更正渠道。本项目不是实时镜像或作者官方网站。
 
 ![Racket](https://img.shields.io/badge/Racket-9E3E97?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -8,13 +8,13 @@
 
 ## 阅读入口
 
-[阅读 InkVault（王垠博客存档）](https://yinwang.jrtx.site/) · [阅读、隐私与更正](docs/READING.zh-CN.md)
+[阅读 Amber（王垠博客存档）](https://amber.jrtx.site/) · [阅读、隐私与更正](docs/READING.zh-CN.md)
 
-这是免费阅读备份，不是作者官方网站。已停用定时及手动抓取工作流；存档可能不是最新版本。排版、图片与代码可能与原文不同，Git 历史可保留旧修订。不增加付费内容或广告。
+这是免费阅读备份，不是作者官方网站。王垠合集已停用定时抓取；存档可能不是最新版本。排版、图片与代码可能与原文不同，Git 历史可保留旧修订。不增加付费内容或广告。
 
 ## 功能特性
 
-- **Racket 全栈** — 爬虫、校验器、静态站生成器同属一个 Racket 包（`raco yinwang-archive …`）
+- **Racket 全栈** — 爬虫、校验器、静态站生成器同属一个 Racket 包（`raco amber …`）
 - **历史快照** — 仅使用本地既有文章重建站点，不请求源站
 - **完整内容归档** — 文章保存为 Markdown，图片下载到本地
 - **自包含 Markdown** — 文件名 = URL slug，中文标题存 frontmatter，正文以 H1 标题开始
@@ -24,10 +24,10 @@
 ## 项目结构
 
 ```
-yinwang-archive/
+amber/
 ├── posts/           # Markdown 文章（文件名 = slug）
 ├── images/          # 文章图片（按 URL slug 分目录）
-├── yinwang-archive/       # Racket 包：爬虫、格式化、校验、建站
+├── amber/       # Racket 包：爬虫、格式化、校验、建站
 ├── assets/site/     # 静态资产（样式、favicon、自托管 highlight.js）
 └── index.json       # 文章元数据索引
 ```
@@ -41,15 +41,15 @@ yinwang-archive/
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/turlamai-labs/yinwang-archive.git
-cd yinwang-archive
+git clone https://github.com/turlamai-labs/amber.git
+cd amber
 ```
 
 ### 2. 安装包
 
 ```bash
 # 从包目录安装：
-raco pkg install --auto --no-docs yinwang-archive
+raco pkg install --auto --no-docs amber
 
 # 或从源码安装：
 raco pkg install --auto --no-docs --link "$(pwd)"
@@ -59,28 +59,28 @@ raco pkg install --auto --no-docs --link "$(pwd)"
 
 ```bash
 # 全量校验（CI 门禁）
-raco yinwang-archive lint
+raco amber lint
 
 # 构建静态站点（输出到 dist/）
-raco yinwang-archive build
+raco amber build
 ```
 
 ### 修复工具
 
 ```bash
-raco yinwang-archive fix-bold-spacing [--check|--dry-run]  # 修复 `** 文字 **` 坏强调
-raco yinwang-archive normalize-code [--check]              # 顶层缩进代码转围栏
+raco amber fix-bold-spacing [--check|--dry-run]  # 修复 `** 文字 **` 坏强调
+raco amber normalize-code [--check]              # 顶层缩进代码转围栏
 ```
 
 所有命令支持 `--root DIR`，可在任意目录对指定检出操作。
 
 ## 离线完整性
 
-`posts/` 是存档唯一内容来源，`index.json` 是历史采集索引而非完整目录。停更基线包含 176 个 Markdown 文件和 130 条采集索引；其余 46 篇保留，不推断缺失索引的原因。在仓库根目录执行 `racket yinwang-archive/archive-check.rkt` 校验文件名与 slug 的一致性，以及索引指向的文件是否缺失。同时检查渲染后的 `/images/` 本地图片引用是否指向非空文件。检查完全离线，不验证外部资源、图片解码或源站可用性。
+`posts/` 是存档唯一内容来源，`index.json` 是历史采集索引而非完整目录。停更基线包含 176 个 Markdown 文件和 130 条采集索引；其余 46 篇保留，不推断缺失索引的原因。在仓库根目录执行 `racket amber/archive-check.rkt` 校验文件名与 slug 的一致性，以及索引指向的文件是否缺失。同时检查渲染后的 `/images/` 本地图片引用是否指向非空文件。检查完全离线，不验证外部资源、图片解码或源站可用性。
 
 ## 仅维护状态
 
-本项目已退役。采集器和通知器源代码仅供历史参考，不运行对应命令。保留标题搜索，不再规划全文索引或新产品功能。仓库保留必要维护权限，以便处理更正与下架请求。
+Amber 是活跃产品。王垠合集已冻结：不运行其采集器和通知器，保留标题搜索，仓库保留必要维护权限，以便处理更正与下架请求。新合集需经 owner 确认来源与版权说明后再加入。
 
 ### 文章格式
 

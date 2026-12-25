@@ -1,8 +1,8 @@
-# Read the InkVault
+# Read the Amber
 
 **English** · [简体中文](READING.zh-CN.md)
 
-[Open the reading site](https://yinwang.jrtx.site/)
+[Open the reading site](https://amber.jrtx.site/)
 
 ## Reading path
 
@@ -24,4 +24,4 @@ For formatting, broken images or wrong source links, include the archive URL, or
 
 The program is MIT; archived articles and images remain copyrighted by their authors. The archive sells no exclusive rights and does not relicense the posts.
 
-[Issues](https://github.com/turlamai-labs/yinwang-archive/issues) · [README](../README.md)
+[Issues](https://github.com/turlamai-labs/amber/issues) · [README](../README.md)

@@ -19,7 +19,7 @@
 
 
 (define default-description
-  "王垠博客文章备份与检索，历史存档（已停止同步），版权归原作者所有")
+  "经典博客与文章的归档阅读站：已收录王垠博客（yinwang.org）的历史存档，原作者保留版权")
 
 ;; Content hash of main.css, set by build.rkt so every deploy gets a
 ;; fresh stylesheet URL (Cloudflare/GH Pages would otherwise serve a
@@ -293,7 +293,7 @@ SCRIPT
         "            " site-logo-svg "\n"
         "          </div>\n"
         (format "          <h1 class=\"site-title\">~a</h1>\n" (html-escape site-name))
-        "          <p class=\"site-desc\">历史存档 <a href=\"https://yinwang.org\">yinwang.org</a> 博客文章 · 已停止自动更新</p>\n"
+        "          <p class=\"site-desc\">经典博客归档 · 当前收录 <a href=\"https://yinwang.org\">yinwang.org</a>（王垠）历史存档</p>\n"
         "        </div>\n"
         "      </header>\n"))
    "      <main class=\"container\">\n"
@@ -305,7 +305,7 @@ SCRIPT
    "          <p class=\"footer-links\">\n"
    "            <a href=\"/feed.xml\">RSS</a>\n"
    "            <span class=\"sep\">&middot;</span>\n"
-   "            <a href=\"https://github.com/turlamai-labs/yinwang-archive/blob/master/docs/READING.zh-CN.md\">存档说明与版权更正</a>\n"
+   "            <a href=\"https://github.com/turlamai-labs/amber/blob/master/docs/READING.zh-CN.md\">存档说明与版权更正</a>\n"
    "          </p>\n"
    "        </div>\n"
    "      </footer>\n"
@@ -354,7 +354,7 @@ SCRIPT
   (define url (dict-ref p 'url))
   (define jsonld
     (format
-     "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": ~a,\n  \"datePublished\": ~a,\n  \"author\": { \"@type\": \"Person\", \"name\": ~a },\n  \"publisher\": { \"@type\": \"Organization\", \"name\": \"InkVault\" },\n  \"mainEntityOfPage\": ~a,\n  \"inLanguage\": \"zh-CN\"\n}\n</script>\n"
+     "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": ~a,\n  \"datePublished\": ~a,\n  \"author\": { \"@type\": \"Person\", \"name\": ~a },\n  \"publisher\": { \"@type\": \"Organization\", \"name\": \"Amber\" },\n  \"mainEntityOfPage\": ~a,\n  \"inLanguage\": \"zh-CN\"\n}\n</script>\n"
      (jsexpr->string title)
      (jsexpr->string (or created ""))
      (jsexpr->string author)
@@ -447,7 +447,7 @@ SCRIPT
   (define content
     (string-append "<div class=\"home\">\n"
                    (if (zero? page-number)
-                       "<p class=\"post-card-date\">历史存档 · 2026-11-26 起停止自动采集；版权归原作者，原文修订请以来源为准。 <a href=\"https://github.com/turlamai-labs/yinwang-archive/blob/master/docs/READING.zh-CN.md\">阅读与更正</a> · <a lang=\"en\" href=\"https://github.com/turlamai-labs/yinwang-archive/blob/master/docs/READING.md\">About this archive</a></p>\n"
+                       "<p class=\"post-card-date\">历史存档 · 2026-11-26 起停止自动采集；版权归原作者，原文修订请以来源为准。 <a href=\"https://github.com/turlamai-labs/amber/blob/master/docs/READING.zh-CN.md\">阅读与更正</a> · <a lang=\"en\" href=\"https://github.com/turlamai-labs/amber/blob/master/docs/READING.md\">About this archive</a></p>\n"
                        "")
                    (string-append* cards)
                    pagination
@@ -494,7 +494,7 @@ SCRIPT
    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
    "<feed xmlns=\"http://www.w3.org/2005/Atom\">\n"
    (format "  <title>~a</title>\n" (html-escape site-name))
-   "  <subtitle>王垠博客历史存档，版权归原作者所有</subtitle>\n"
+   "  <subtitle>经典博客归档：王垠博客历史存档，版权归原作者所有</subtitle>\n"
    (format "  <link href=\"~a/\" />\n" site-base-url)
    (format "  <link rel=\"self\" href=\"~a/feed.xml\" />\n" site-base-url)
    (format "  <updated>~a</updated>\n" (date-rfc3339 newest))
@@ -556,8 +556,8 @@ SCRIPT
 
 (define (llms-txt posts)
   (string-append
-   (format "# ~a — 王垠博客存档\n\n" site-name)
-   "> 王垠（Yin Wang）博客 yinwang.org 的历史存档站。内容版权归原作者所有，本站仅作备份，不销售任何内容。文章为中文，主题涵盖编程语言、Lisp/Scheme、编译器、程序设计思想、人工智能等。\n\n"
+   (format "# ~a — 经典博客归档\n\n" site-name)
+   "> Amber 归档值得长期保存的博客与文章。当前收录王垠（Yin Wang）博客 yinwang.org 的历史存档：内容版权归原作者所有，本站仅作备份，不销售任何内容。文章为中文，主题涵盖编程语言、Lisp/Scheme、编译器、程序设计思想、人工智能等。\n\n"
    (format "站点：~a\n" site-base-url)
    (format "订阅：~a/feed.xml\n" site-base-url)
    "状态：2026-11-26 起停止自动采集，仅保留历史快照\n\n"

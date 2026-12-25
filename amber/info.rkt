@@ -1,12 +1,12 @@
 #lang info
 
-(define collection "yinwang-archive")
+(define collection "amber")
 (define version "1.0.0")
 (define deps '("base" "markdown" "http-easy" "parsack"))
 (define build-deps '("base" "rackunit-lib"))
 (define pkg-desc "Wang Yin blog archive: crawl, lint, build the static site")
 (define pkg-authors '(turlamai))
 (define raco-commands
-  '(("yinwang-archive" yinwang-archive/raco-yinwang-archive
+  '(("amber" amber/raco-amber
      "blog archive pipeline: crawl / lint / fix-bold / normalize-code / build / notify" #f)))
-(define test-omit-paths '("raco-yinwang-archive.rkt"))
+(define test-omit-paths '("raco-amber.rkt"))

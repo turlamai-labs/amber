@@ -1,6 +1,6 @@
-# InkVault — 历史存档维护
+# Amber — 经典博客归档
 
-**站长决定（2026-11-26 起停更）：退出活跃产品组合，仅保留既有历史资料、离线构建、必要的安全与版权更正/下架维护。** 不恢复自动或手动采集，不主动访问源站，不扩大存档范围，不新增全文索引、商业授权、广告、第三方统计或推广入口。保留标题搜索与现有阅读体验。历史采集器代码仅供回溯，不运行 crawl 或 notify。
+**站长决定（2026-12-25）：Amber 恢复为正式产品，定位是经典博客与文章的归档阅读站。** 第一个合集是王垠博客（yinwang.org）的历史存档，2026-11-26 起不再自动采集，只保留既有资料与必要的版权更正/下架维护。后续合集（例如 Paul Graham 的文章）按同一规则逐个加入：每个合集先写清来源、授权或合理使用依据、更正与下架渠道，经 owner 确认后再采集；没有确认的来源不抓取。不新增商业授权、广告、第三方统计或推广入口。历史采集器代码仅供已确认的合集使用。
 
 ## Required policy discovery at each slice
 
@@ -33,10 +33,10 @@ inputs must be reported as unverified, not silently claimed current.
 ## 离线命令
 
 ```sh
-raco test -p yinwang-archive
-raco yinwang-archive lint
-racket yinwang-archive/archive-check.rkt
-raco yinwang-archive build
+raco test -p amber
+raco amber lint
+racket amber/archive-check.rkt
+raco amber build
 ```
 
 仅在必要的维护修复中使用格式修复命令；不批量改写历史正文。所有运行从仓库根目录执行。CI 通过不等于真实浏览器验收。
@@ -94,7 +94,7 @@ source: https://yinwang.org/posts/mites
 - 样式表引用按**内容哈希**缓存指纹（`main.css?v=<sha1 前 10 位>`，`build.rkt` 算好经 `css-version` parameter 注入）——线上过 Cloudflare，改样式不改 URL 会拿到旧缓存（compact 头部对齐修复时踩过）
 
 - 代码高亮：构建期只输出 `<pre><code class="language-x">`，高亮由 vendor 的 highlight.js 在浏览器端执行（`assets/site/vendor/highlight.min.js`，common bundle）——浏览器驻留 UI 薄壳层
-- 线上站（yinwang.jrtx.site）部署滞后于仓库时，正文对比会出现假差异；以 `posts/` 为准
+- 线上站（amber.jrtx.site）部署滞后于仓库时，正文对比会出现假差异；以 `posts/` 为准
 - 喂给 feed 的 `<updated>` 用最新 `created`（历史 Eleventy 用文件时间戳，在 CI 上每次构建都变，改为确定性值）
 
 ## CI

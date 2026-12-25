@@ -35,7 +35,7 @@ jobs:
         run: raco pkg install --auto --no-docs --link "$(pwd)"
 
       - name: Build
-        run: raco yinwang-archive build
+        run: raco amber build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

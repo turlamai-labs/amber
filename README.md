@@ -1,6 +1,6 @@
-# InkVault
+# Amber
 
-Historical snapshot of [yinwang.org](https://yinwang.org) by Wang Yin. Automated collection ended on 2026-11-26 by maintainer decision. This independent archive preserves existing material only; it is not a current mirror or an official website.
+An archive of classic blogs and essays worth keeping. The first collection is the historical snapshot of [yinwang.org](https://yinwang.org) by Wang Yin, whose automated collection ended on 2026-11-26; further collections (for example the essays of Paul Graham) are added one by one, each with its own source, rights note and correction channel. Amber is an independent archive, not a current mirror or an official website.
 
 ![Racket](https://img.shields.io/badge/Racket-9E3E97?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -8,13 +8,13 @@ Historical snapshot of [yinwang.org](https://yinwang.org) by Wang Yin. Automated
 
 ## Read first
 
-[Read the InkVault](https://yinwang.jrtx.site/) · [Reading, privacy and corrections](docs/READING.md)
+[Read the Amber](https://amber.jrtx.site/) · [Reading, privacy and corrections](docs/READING.md)
 
-Free reading archive, not the author’s official website. No scheduled or manual collection workflow remains. Archived copies may be outdated. Formatting, images and code may differ from the original, and Git history can retain earlier revisions. No paid content or ads are added.
+Free reading archive, not the author’s official website. No scheduled collection runs for the Wang Yin collection. Archived copies may be outdated. Formatting, images and code may differ from the original, and Git history can retain earlier revisions. No paid content or ads are added.
 
 ## Features
 
-- **Racket full-stack** — crawler, linter and static site generator are one Racket package (`raco yinwang-archive …`)
+- **Racket full-stack** — crawler, linter and static site generator are one Racket package (`raco amber …`)
 - **Historical snapshot** — rebuild from existing local articles without fetching the source
 - **Full content archival** — posts saved as Markdown, images downloaded locally
 - **Self-contained Markdown** — file name = URL slug, Chinese title in frontmatter, body starts with an H1 heading
@@ -24,10 +24,10 @@ Free reading archive, not the author’s official website. No scheduled or manua
 ## Project Structure
 
 ```
-yinwang-archive/
+amber/
 ├── posts/           # Markdown articles (file name = URL slug)
 ├── images/          # Post images (organized by URL slug)
-├── yinwang-archive/       # Racket package: crawler, formatter, linter, site builder
+├── amber/       # Racket package: crawler, formatter, linter, site builder
 ├── assets/site/     # Static assets (styles, favicon, vendored highlight.js)
 └── index.json       # Post metadata index
 ```
@@ -41,15 +41,15 @@ yinwang-archive/
 ### 1. Clone
 
 ```bash
-git clone https://github.com/turlamai-labs/yinwang-archive.git
-cd yinwang-archive
+git clone https://github.com/turlamai-labs/amber.git
+cd amber
 ```
 
 ### 2. Install the package
 
 ```bash
 # from the catalog:
-raco pkg install --auto --no-docs yinwang-archive
+raco pkg install --auto --no-docs amber
 
 # or from source:
 raco pkg install --auto --no-docs --link "$(pwd)"
@@ -59,17 +59,17 @@ raco pkg install --auto --no-docs --link "$(pwd)"
 
 ```bash
 # Validate all posts (CI gate)
-raco yinwang-archive lint
+raco amber lint
 
 # Build the static site (output: dist/)
-raco yinwang-archive build
+raco amber build
 ```
 
 ### Repair tools
 
 ```bash
-raco yinwang-archive fix-bold-spacing [--check|--dry-run]  # heal `** text **` emphasis
-raco yinwang-archive normalize-code [--check]              # indented code -> fences
+raco amber fix-bold-spacing [--check|--dry-run]  # heal `** text **` emphasis
+raco amber normalize-code [--check]              # indented code -> fences
 ```
 
 All commands accept `--root DIR` to operate on a checkout elsewhere than
@@ -77,11 +77,11 @@ the current directory.
 
 ## Offline integrity
 
-`posts/` is the authoritative archive. `index.json` is the historical collector index, not a complete catalog. At the retirement baseline there are 176 Markdown files and 130 collector entries; the 46 other files are retained without assuming why they are absent from the index. Run `racket yinwang-archive/archive-check.rkt` from the repository root to check filename/slug identity and missing indexed files. The check also verifies that rendered root-relative `/images/` references point to nonempty local files. It does not validate external resources, image decoding or source availability.
+`posts/` is the authoritative archive. `index.json` is the historical collector index, not a complete catalog. At the retirement baseline there are 176 Markdown files and 130 collector entries; the 46 other files are retained without assuming why they are absent from the index. Run `racket amber/archive-check.rkt` from the repository root to check filename/slug identity and missing indexed files. The check also verifies that rendered root-relative `/images/` references point to nonempty local files. It does not validate external resources, image decoding or source availability.
 
 ## Maintenance-only status
 
-The archive is retired. The collector and notifier source remains for historical reference only; do not run either command. Title search is the supported scope. No new full-text index or product features are planned. Keep the repository writable for necessary corrections and removal requests.
+Amber is an active product. The Wang Yin collection is frozen: do not run its collector or notifier, keep title search as the supported scope for it, and keep the repository writable for necessary corrections and removal requests. New collections are added only after their source and rights note are confirmed by the owner.
 
 ### Post format
 
