@@ -1,6 +1,7 @@
 #lang info
 
 (define collection 'multi)
+(define pkg-name "amber")
 (define version "1.0.0")
 (define deps '("base" "markdown" "http-easy" "parsack"))
 (define build-deps '("rackunit-lib"))
