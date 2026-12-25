@@ -32,7 +32,7 @@ jobs:
         run: raco pkg install --auto --no-docs markdown http-easy
 
       - name: Install package
-        run: raco pkg install --auto --no-docs --link "$(pwd)"
+        run: raco pkg install --auto --no-docs --link --name amber "$(pwd)"
 
       - name: Build
         run: raco amber build
