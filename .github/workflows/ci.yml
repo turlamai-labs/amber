@@ -48,16 +48,16 @@ jobs:
         run: raco pkg install --auto --no-docs markdown http-easy
 
       - name: Install package
-        run: raco pkg install --auto --no-docs --link "$(pwd)"
+        run: raco pkg install --auto --no-docs --link --name amber "$(pwd)"
 
       - name: Run tests
-        run: raco test -p yinwang-archive
+        run: raco test -p amber
 
       - name: Lint posts
-        run: raco yinwang-archive lint
+        run: raco amber lint
 
       - name: Check offline archive integrity
-        run: racket yinwang-archive/archive-check.rkt
+        run: racket amber/archive-check.rkt
 
       - name: Build the site
-        run: raco yinwang-archive build
+        run: raco amber build

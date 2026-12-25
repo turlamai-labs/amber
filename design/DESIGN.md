@@ -1,6 +1,6 @@
-# InkVault DESIGN.md — 视觉与交互契约（单一真源）
+# Amber DESIGN.md — 视觉与交互契约（单一真源）
 
-原型（`design/prototype/`）与站点实现（`assets/site/styles/main.css`、`yinwang-archive/site.rkt` 模板）都遵循本文件；改视觉先改这里，再同步实现。
+原型（`design/prototype/`）与站点实现（`assets/site/styles/main.css`、`amber/site.rkt` 模板）都遵循本文件；改视觉先改这里，再同步实现。
 Tokens 逐值提取自 `assets/site/styles/main.css` 现行值（家族 site-kit 调色板：一支 terracotta accent 贯穿 jrtx.site 全线），保证原型 → Racket 站点生成零翻译成本。
 
 ## Brief（2026-11-11）
@@ -13,7 +13,7 @@ Tokens 逐值提取自 `assets/site/styles/main.css` 现行值（家族 site-kit
 
 ## 品牌（2026-11-26）
 
-公开站名统一为 InkVault，中文描述保留「王垠博客存档」。现有 URL、CLI、归档内容及原作者署名不变。自 2026-11-26 起停止自动采集，仅显示历史快照状态；不得宣传持续同步或永久公开保留已删文章。此切片仅调整名称与文案，不改变布局或交互。
+公开站名统一为 Amber，中文描述保留「王垠博客存档」。现有 URL、CLI、归档内容及原作者署名不变。自 2026-11-26 起停止自动采集，仅显示历史快照状态；不得宣传持续同步或永久公开保留已删文章。此切片仅调整名称与文案，不改变布局或交互。
 
 ## 设计原则（HIG 内核 × 存档站）
 

@@ -4,12 +4,12 @@ on:
   push:
     paths:
       - 'posts/**'
-      - 'yinwang-archive/**'
+      - 'amber/**'
       - '.github/workflows/lint.yml'
   pull_request:
     paths:
       - 'posts/**'
-      - 'yinwang-archive/**'
+      - 'amber/**'
 
 jobs:
   lint:
@@ -27,7 +27,7 @@ jobs:
         run: raco pkg install --auto --no-docs markdown http-easy
 
       - name: Install package
-        run: raco pkg install --auto --no-docs --link "$(pwd)"
+        run: raco pkg install --auto --no-docs --link --name amber "$(pwd)"
 
       - name: Lint posts
-        run: raco yinwang-archive lint
+        run: raco amber lint

@@ -32,10 +32,10 @@ jobs:
         run: raco pkg install --auto --no-docs markdown http-easy
 
       - name: Install package
-        run: raco pkg install --auto --no-docs --link "$(pwd)"
+        run: raco pkg install --auto --no-docs --link --name amber "$(pwd)"
 
       - name: Build
-        run: raco yinwang-archive build
+        run: raco amber build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

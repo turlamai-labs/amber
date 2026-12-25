@@ -1,8 +1,8 @@
-# 阅读 InkVault（王垠博客存档）
+# 阅读 Amber（王垠博客存档）
 
 [English](READING.md) · **简体中文**
 
-[打开阅读站](https://yinwang.jrtx.site/)
+[打开阅读站](https://amber.jrtx.site/)
 
 ## 阅读路径
 
@@ -24,4 +24,4 @@
 
 程序为 MIT；归档文章与图片版权归原作者，不销售独占权利，也不重新许可文章。
 
-[Issues](https://github.com/turlamai-labs/yinwang-archive/issues) · [README](../README.zh-CN.md)
+[Issues](https://github.com/turlamai-labs/amber/issues) · [README](../README.zh-CN.md)
