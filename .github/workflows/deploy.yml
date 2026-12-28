@@ -2,6 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
+    paths-ignore: [".github/workflows/**"]
     branches: [main, master]
   workflow_dispatch:
 
@@ -17,13 +18,17 @@ concurrency:
 
 jobs:
   build:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Racket
-      - name: Set up Racket
+        uses: Bogdanp/setup-racket@v1.15
+        with:
+          version: stable
+          distribution: full
+
       - name: Install dependencies
         run: raco pkg install --auto --no-docs markdown http-easy
 
@@ -40,7 +45,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
