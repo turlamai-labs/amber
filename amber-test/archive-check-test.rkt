@@ -1,5 +1,5 @@
 #lang racket/base
-(require rackunit racket/file "../archive-check.rkt" "../archive-gaps.rkt" racket/string)
+(require rackunit racket/file "../amber/archive-check.rkt" "../amber/archive-gaps.rkt" racket/string)
 
 (test-case "local image references are checked without network access"
   (define root (make-temporary-file "amber-check-~a" 'directory))

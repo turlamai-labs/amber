@@ -4,8 +4,8 @@
 
 (require rackunit
          racket/string
-         "../render.rkt"
-         "../util.rkt")
+         "../amber/render.rkt"
+         "../amber/util.rkt")
 
 ;; ---- heading anchors ----
 

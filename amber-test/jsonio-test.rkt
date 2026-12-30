@@ -6,8 +6,8 @@
 (require rackunit
          racket/dict
          racket/string
-         "../frontmatter.rkt"
-         "../util.rkt")
+         "../amber/frontmatter.rkt"
+         "../amber/util.rkt")
 
 ;; ---- frontmatter ----
 

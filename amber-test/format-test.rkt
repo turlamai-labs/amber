@@ -4,8 +4,8 @@
 
 (require rackunit
          racket/string
-         "../format.rkt"
-         "../util.rkt")
+         "../amber/format.rkt"
+         "../amber/util.rkt")
 
 ;; ---- indented code -> fences ----
 

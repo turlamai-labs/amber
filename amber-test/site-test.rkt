@@ -4,8 +4,8 @@
 
 (require rackunit
          racket/string
-         "../site.rkt"
-         "../util.rkt")
+         "../amber/site.rkt"
+         "../amber/util.rkt")
 
 (define post
   (list (cons 'title "测试文章")
